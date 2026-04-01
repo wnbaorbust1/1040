@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form 1040 — Student Edition | Daniels Legacy Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Source Sans 3',sans-serif;background:#edf0f7;color:#1e2a3a;min-height:100vh}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 40px}
+.hdr{background:#1a2744;border-radius:14px 14px 0 0;padding:22px 28px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hdr h1{font-family:'Oswald',sans-serif;font-size:2rem;color:#e8a020;letter-spacing:2px;line-height:1}
+.hdr p{color:#aab4c8;font-size:.82rem;margin-top:4px}
+.badge{background:#e8a020;color:#1a2744;font-family:'Oswald',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:1px;padding:6px 12px;border-radius:6px;text-align:center;line-height:1.3}
+.legend{background:#fff;border-left:4px solid #e8a020;border-right:4px solid #e8a020;padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.legend .lt{font-family:'Oswald',sans-serif;font-size:.8rem;color:#1a2744;letter-spacing:1px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;font-weight:600;padding:3px 9px;border-radius:20px}
+.tm{background:#d0f5f2;color:#1a8f87}.tc{background:#fde8e8;color:#b83232}.tg{background:#fef3dc;color:#9a6200}.ts{background:#ddeeff;color:#1a55c2}.tl{background:#ede8f5;color:#5b3d8a}
+.scbar{background:#1a2744;padding:10px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.scbar label{color:#aab4c8;font-size:.78rem;font-weight:600;letter-spacing:.5px;white-space:nowrap}
+.scbar select{background:#2a3d66;color:#e8a020;border:1px solid #3d5280;font-family:'Oswald',sans-serif;font-size:.85rem;padding:5px 10px;border-radius:6px;cursor:pointer;flex:1;min-width:160px}
+.fbody{background:#fff;border:1px solid #ccd0da;border-top:none;border-radius:0 0 14px 14px;overflow:hidden}
+.sec{border-bottom:2px solid #edf0f7;padding:18px 24px}
+.sec:last-child{border-bottom:none}
+.shdr{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.im{background:#d0f5f2}.ic{background:#fde8e8}.ig{background:#fef3dc}.is{background:#ddeeff}.il{background:#ede8f5}
+.stit{font-family:'Oswald',sans-serif;font-size:1rem;letter-spacing:.5px;color:#1a2744}
+.ssub{font-size:.75rem;color:#8090aa;margin-top:1px}
+.fg{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.fg3{grid-template-columns:1fr 1fr 1fr}
+.fg1{grid-template-columns:1fr}
+@media(max-width:560px){.fg,.fg3{grid-template-columns:1fr}}
+.fw{display:flex;flex-direction:column;gap:3px}
+.full{grid-column:1/-1}
+.fl{font-size:.72rem;font-weight:600;color:#5a6880;letter-spacing:.3px;display:flex;align-items:center;gap:5px}
+.ln{background:#1a2744;color:#e8a020;font-family:'Oswald',sans-serif;font-size:.65rem;padding:1px 5px;border-radius:4px;letter-spacing:.5px}
+input[type=text],input[type=number],select{width:100%;padding:8px 10px;border-radius:7px;border:1.5px solid #ccd0da;font-family:'Source Sans 3',sans-serif;font-size:.88rem;color:#1e2a3a;background:#f5f7fa;transition:border-color .2s,box-shadow .2s;outline:none}
+input:focus,select:focus{border-color:#3a86ff;box-shadow:0 0 0 3px rgba(58,134,255,.12);background:#fff}
+.dollar{text-align:right}
+.rbg{display:flex;flex-wrap:wrap;gap:8px}
+.rb{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;border:1.5px solid #ccd0da;cursor:pointer;font-size:.8rem;font-weight:600;color:#5a6880;background:#f5f7fa;transition:all .18s;user-select:none}
+.rb input{display:none}
+.rb:hover{border-color:#3a86ff;background:#eef5ff}
+.rb.sel{border-color:#3a86ff;background:#ddeeff;color:#1a55c2}
+.cr{display:flex;align-items:center;gap:8px;padding:6px 0}
+.cr input[type=checkbox]{width:16px;height:16px;accent-color:#3a86ff;cursor:pointer;flex-shrink:0}
+.cr label{font-size:.83rem;cursor:pointer}
+.tip{border-radius:8px;padding:9px 13px;font-size:.78rem;line-height:1.5;margin-top:4px;display:flex;gap:8px;align-items:flex-start}
+.tip .ti{font-size:1rem;flex-shrink:0;margin-top:1px}
+.tpm{background:#d0f5f2;color:#136e68;border-left:3px solid #2ec4b6}
+.tpc{background:#fde8e8;color:#9a2a2a;border-left:3px solid #e05c5c}
+.tpg{background:#fef3dc;color:#7a4e00;border-left:3px solid #e8a020}
+.tps{background:#ddeeff;color:#1a44a0;border-left:3px solid #3a86ff}
+.tpl{background:#ede8f5;color:#4a2e7a;border-left:3px solid #8b6bb1}
+.calcr{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px dashed #d0d5e0;gap:10px}
+.calcr .cl{font-size:.82rem;color:#5a6880;flex:1}
+.calcr .op{font-weight:700;color:#e05c5c;font-size:1rem;width:20px;text-align:center}
+.calcr input{max-width:150px}
+.totr{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;gap:10px;margin-top:6px}
+.totr .cl{font-weight:700;font-size:.9rem;flex:1}
+.totr input{max-width:150px;background:#fff;font-weight:700}
+.totm{background:#d0f5f2}.totc{background:#fde8e8}.totg{background:#fef3dc}.tots{background:#ddeeff}
+.rcard{border-radius:12px;padding:16px 20px;margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.rref{background:linear-gradient(135deg,#d0f5f2,#e8fff8);border:2px solid #2ec4b6}
+.rowe{background:linear-gradient(135deg,#fde8e8,#fff5f5);border:2px solid #e05c5c}
+.rbal{background:linear-gradient(135deg,#fef3dc,#fffbf0);border:2px solid #e8a020}
+.rlbl{font-family:'Oswald',sans-serif;font-size:1.1rem;letter-spacing:.5px}
+.ramt{font-family:'Oswald',sans-serif;font-size:2rem;font-weight:700}
+.rdsc{font-size:.8rem;opacity:.75}
+.pbwrap{margin-top:6px;background:#3a5080;border-radius:20px;height:8px;overflow:hidden;width:220px;max-width:100%}
+.pb{height:8px;border-radius:20px;background:linear-gradient(90deg,#2ec4b6,#3a86ff);transition:width .4s ease;width:0%}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;padding:18px 24px;background:#f5f7fa;border-top:2px solid #edf0f7;border-radius:0 0 14px 14px}
+.btn{padding:10px 22px;border-radius:8px;font-family:'Oswald',sans-serif;font-size:.9rem;letter-spacing:.5px;cursor:pointer;border:none;transition:all .18s;font-weight:600}
+.btnp{background:#1a2744;color:#e8a020}.btnp:hover{background:#253766}
+.btnm{background:#2ec4b6;color:#fff}.btnm:hover{background:#25a99e}
+.btnr{background:#e0e4ee;color:#1a2744}.btnr:hover{background:#cdd2e3}
+.sigr{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+@media(max-width:560px){.sigr{grid-template-columns:1fr}}
+.sdiv{text-align:center;font-family:'Oswald',sans-serif;font-size:.7rem;letter-spacing:2px;color:#aab4c8;padding:6px 0;border-top:1px solid #edf0f7;background:#f9fafc}
+.foot{text-align:center;padding:16px;font-size:.72rem;color:#8090aa;font-style:italic}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hdr">
+  <div>
+    <h1>FORM 1040</h1>
+    <p>U.S. Individual Income Tax Return — Student Edition</p>
+    <p style="color:#aab4c8;font-size:.72rem;margin-top:2px">Daniels Legacy Group | Financial Literacy | Tax Year 2024</p>
+    <div style="margin-top:8px">
+      <div class="pbwrap"><div class="pb" id="pb"></div></div>
+      <div style="color:#aab4c8;font-size:.72rem;margin-top:3px" id="plbl">Complete fields to track progress</div>
+    </div>
+  </div>
+  <div><div class="badge">TAX YEAR<br>2024</div></div>
+</div>
+
+<div class="legend">
+  <span class="lt">COLOR KEY:</span>
+  <span class="tag tm">&#128994; Income</span>
+  <span class="tag tc">&#128308; Taxes / Owe</span>
+  <span class="tag tg">&#128993; Deductions</span>
+  <span class="tag ts">&#128309; Credits / Refund</span>
+  <span class="tag tl">&#128995; Personal Info</span>
+</div>
+
+<div class="scbar">
+  <label>LOAD A SCENARIO:</label>
+  <select id="sc" onchange="loadSc()">
+    <option value="">-- Choose a student scenario --</option>
+    <option value="teen">Teen Worker (Part-time job, $8,200/yr)</option>
+    <option value="college">College Student (W-2 + small side hustle)</option>
+    <option value="grad">Recent Grad (First full-time job)</option>
+    <option value="parent">Young Parent (Earned Income Credit)</option>
+  </select>
+</div>
+
+<div class="fbody">
+
+<!-- STEP 1 -->
+<div class="sec">
+  <div class="shdr">
+    <div class="sico il">&#128283;</div>
+    <div><div class="stit">STEP 1 &mdash; WHO ARE YOU?</div><div class="ssub">Personal Information &mdash; The IRS needs to know who's filing</div></div>
+  </div>
+  <div class="tip tpl" style="margin-bottom:12px"><span class="ti">&#128161;</span><span>Your <strong>Social Security Number (SSN)</strong> is like your tax ID. Every person in the U.S. gets one. It's how the IRS matches your W-2 to your return. Guard it like your Netflix password &mdash; seriously.</span></div>
+  <div class="fg">
+    <div class="fw"><div class="fl"><span class="ln">1a</span> First Name &amp; Middle Initial</div><input type="text" id="fn" placeholder="e.g. Jordan M." oninput="upd()"></div>
+    <div class="fw"><div class="fl"><span class="ln">1b</span> Last Name</div><input type="text" id="ln" placeholder="e.g. Williams" oninput="upd()"></div>
+    <div class="fw"><div class="fl"><span class="ln">2</span> Social Security Number</div><input type="text" id="ssn" placeholder="XXX-XX-XXXX (use fake for practice)" oninput="upd()"></div>
+    <div class="fw"><div class="fl"><span class="ln">3</span> Date of Birth</div><input type="text" id="dob" placeholder="MM/DD/YYYY" oninput="upd()"></div>
+    <div class="fw full"><div class="fl"><span class="ln">4</span> Home Address</div><input type="text" id="addr" placeholder="Street address, City, State, ZIP" oninput="upd()"></div>
+  </div>
+</div>
+
+<!-- STEP 2 -->
+<div class="sec">
+  <div class="shdr">
+    <div class="sico il">&#127991;</div>
+    <div><div class="stit">STEP 2 &mdash; FILING STATUS</div><div class="ssub">This affects your standard deduction and tax rate &mdash; big deal!</div></div>
+  </div>
+  <div class="tip tpg" style="margin-bottom:12px"><span class="ti">&#127919;</span><span>Most students will file as <strong>Single</strong>. If you're under 24, a full-time student, and your parents pay more than half your expenses &mdash; they might claim you as a <strong>dependent</strong>. Always ask before filing!</span></div>
+  <div class="rbg">
+    <label class="rb" onclick="setF(this,'single')"><input type="radio" name="fs"> Single</label>
+    <label class="rb" onclick="setF(this,'mfj')"><input type="radio" name="fs"> Married Filing Jointly</label>
+    <label class="rb" onclick="setF(this,'mfs')"><input type="radio" name="fs"> Married Filing Separately</label>
+    <label class="rb" onclick="setF(this,'hoh')"><input type="radio" name="fs"> Head of Household</label>
+    <label class="rb" onclick="setF(this,'qss')"><input type="radio" name="fs"> Qualifying Surviving Spouse</label>
+  </div>
+  <div id="ftip" style="margin-top:8px"></div>
+  <div style="margin-top:12px">
+    <div class="cr"><input type="checkbox" id="dep"><label for="dep">&#10004; Someone can claim me as a <strong>dependent</strong> on their return (e.g., your parents)</label></div>
+    <div class="cr"><input type="checkbox" id="blind"><label for="blind">&#10004; I am blind (check if applicable)</label></div>
+  </div>
+</div>
+
+<!-- STEP 3 -->
+<div class="sec">
+  <div class="shdr">
+    <div class="sico im">&#128176;</div>
+    <div><div class="stit">STEP 3 &mdash; INCOME</div><div class="ssub">All the money you made &mdash; wages, tips, interest, everything</div></div>
+  </div>
+  <div class="tip tpm" style="margin-bottom:12px"><span class="ti">&#128196;</span><span>Find your income on your <strong>W-2 form</strong> (Box 1 = Wages). If you freelanced, babysat, or sold things, that counts too! The IRS wants to know about ALL income &mdash; not just from a "real" job.</span></div>
+  <div class="fg">
+    <div class="fw"><div class="fl"><span class="ln">1a</span> Total Wages, Salaries, Tips (from W-2)</div><input type="number" class="dollar" id="wages" placeholder="0.00" oninput="calc()"></div>
+    <div class="fw"><div class="fl"><span class="ln">1b</span> Household Employee Wages</div><input type="number" class="dollar" id="hwages" placeholder="0.00" oninput="calc()"></div>
+    <div class="fw"><div class="fl"><span class="ln">1c</span> Tip Income Not Reported to Employer</div><input type="number" class="dollar" id="tips" placeholder="0.00" oninput="calc()"></div>
+    <div class="fw"><div class="fl"><span class="ln">2b</span> Taxable Interest (e.g., savings account)</div><input type="number" class="dollar" id="interest" placeholder="0.00" oninput="calc()"></div>
+    <div class="fw"><div class="fl"><span class="ln">3b</span> Ordinary Dividends</div><input type="number" class="dollar" id="divs" placeholder="0.00" oninput="calc()"></div>
+    <div class="fw"><div class="fl"><span class="ln">8</span> Other Income (freelance, gig work, etc.)</div><input type="number" class="dollar" id="other" placeholder="0.00" oninput="calc()"></div>
+  </div>
+  <div class="totr totm" style="margin-top:12px"><span class="cl">&#128202; TOTAL GROSS INCOME (Line 9)</span><input type="text" class="dollar" id="totinc" placeholder="$0.00" readonly></div>
+  <div class="tip tpm" style="margin-top:8px"><span class="ti">&#129518;</span><span><strong>Gross Income</strong> = ALL money before taxes are taken out. This is NOT what you get to keep &mdash; that comes later!</span></div>
+</div>
+
+<!-- STEP 4 -->
+<div class="sec">
+  <div class="shdr">
+    <div class="sico ig">&#9986;&#65039;</div>
+    <div><div class="stit">STEP 4 &mdash; DEDUCTIONS</div><div class="ssub">Legally reduce your taxable income &mdash; this is where you save money!</div></div>
+  </div>
+  <div class="tip tpg" style="margin-bottom:12px"><span class="ti">&#127942;</span><span>The <strong>Standard Deduction</strong> is a set amount the IRS lets EVERYONE subtract. For 2024: Single = <strong>$14,600</strong>, Married Filing Jointly = <strong>$29,200</strong>. You don't have to prove anything &mdash; you just take it!</span></div>
+  <div class="fg">
+    <div class="fw"><div class="fl"><span class="ln">10</span> Adjustments to Income (student loan interest, etc.)</div><input type="number" class="dollar" id="adj" placeholder="0.00" oninput="calc()"></div>
+    <div class="fw"><div class="fl"><span class="ln">11</span> Adjusted Gross Income (AGI)</div><input type="text" class="dollar" id="agi" placeholder="$0.00" readonly></div>
+    <div class="fw"><div class="fl"><span class="ln">12</span> Standard Deduction</div><input type="number" class="dollar" id="stdded" value="14600" oninput="calc()"></div>
+    <div class="fw"><div class="fl"><span class="ln">13</span> Qualified Business Income Deduction</div><input type="number" class="dollar" id="qbi" placeholder="0.00" oninput="calc()"></div>
+  </div>
+  <div class="totr totg" style="margin-top:10px"><span class="cl">&#128201; TAXABLE INCOME (Line 15) &mdash; This is what you're actually taxed on!</span><input type="text" class="dollar" id="taxinc" placeholder="$0.00" readonly></div>
+</div>
+
+<!-- STEP 5 -->
+<div class="sec">
+  <div class="shdr">
+    <div class="sico ic">&#129534;</div>
+    <div><div class="stit">STEP 5 &mdash; TAX &amp; PAYMENTS</div><div class="ssub">How much you owe vs. how much was already withheld from your paycheck</div></div>
+  </div>
+  <div class="tip tpc" style="margin-bottom:12px"><span class="ti">&#128181;</span><span>Your <strong>tax withheld</strong> is in <strong>W-2 Box 2</strong>. Every paycheck, your employer sends some money to the IRS on your behalf. Now we're checking: did they send too much (refund!) or too little (you owe)?</span></div>
+  <div class="fg">
+    <div class="fw"><div class="fl"><span class="ln">16</span> Total Tax (from tax tables)</div><input type="number" class="dollar" id="tottax" placeholder="0.00" oninput="calc()"></div>
+    <div class="fw"><div class="fl"><span class="ln">25a</span> Federal Tax Withheld (W-2 Box 2)</div><input type="number" class="dollar" id="withheld" placeholder="0.00" oninput="calc()"></div>
+    <div class="fw"><div class="fl"><span class="ln">27</span> Earned Income Credit (EIC)</div><input type="number" class="dollar" id="eic" placeholder="0.00" oninput="calc()"></div>
+    <div class="fw"><div class="fl"><span class="ln">28</span> Child Tax Credit</div><input type="number" class="dollar" id="ctc" placeholder="0.00" oninput="calc()"></div>
+  </div>
+  <div class="tip tps" style="margin-top:10px;margin-bottom:10px"><span class="ti">&#10024;</span><span><strong>Tax Credits</strong> are BETTER than deductions! A deduction reduces income. A credit directly reduces your tax bill dollar-for-dollar. $1,000 credit = $1,000 less you owe. That's the good stuff!</span></div>
+  <div class="calcr"><span class="cl">Total Payments + Credits</span><span class="op">+</span><input type="text" class="dollar" id="totpay" placeholder="$0.00" readonly style="max-width:150px"></div>
+</div>
+
+<!-- STEP 6 -->
+<div class="sec">
+  <div class="shdr">
+    <div class="sico is">&#10024;</div>
+    <div><div class="stit">STEP 6 &mdash; REFUND OR AMOUNT OWED</div><div class="ssub">The moment of truth! Let's see what happens...</div></div>
+  </div>
+  <div id="result"><div class="tip tps"><span class="ti">&#11014;&#65039;</span><span>Fill in your income and payments above to see your result here!</span></div></div>
+</div>
+
+<div class="sdiv">&mdash; SIGNATURE &mdash;</div>
+
+<!-- STEP 7 -->
+<div class="sec">
+  <div class="shdr">
+    <div class="sico il">&#9997;&#65039;</div>
+    <div><div class="stit">STEP 7 &mdash; SIGN YOUR RETURN</div><div class="ssub">Your signature means: "I promise this is true." Lying on your taxes = federal crime. Don't do it!</div></div>
+  </div>
+  <div class="tip tpc" style="margin-bottom:12px"><span class="ti">&#9888;&#65039;</span><span>This is a <strong>legal document</strong>. When you sign, you are certifying under penalty of perjury that everything is correct. Perjury = lying to the government. That is a serious federal offense. Always be honest!</span></div>
+  <div class="sigr">
+    <div class="fw"><div class="fl">Your Signature</div><input type="text" id="sig" placeholder="Type your full name as signature"></div>
+    <div class="fw"><div class="fl">Date</div><input type="text" id="sdate" placeholder="MM/DD/YYYY"></div>
+    <div class="fw"><div class="fl">Occupation</div><input type="text" id="occ" placeholder="e.g. Student"></div>
+  </div>
+</div>
+
+</div><!-- /fbody -->
+
+<div class="btnrow">
+  <button class="btn btnp" onclick="calc()">Calculate My Return</button>
+  <button class="btn btnm" onclick="showSum()">Show Summary</button>
+  <button class="btn btnr" onclick="reset()">Reset Form</button>
+</div>
+
+<div id="sumcard" style="display:none;margin-top:16px;background:#fff;border-radius:12px;border:2px solid #1a2744;overflow:hidden">
+  <div style="background:#1a2744;padding:14px 20px;font-family:'Oswald',sans-serif;color:#e8a020;letter-spacing:1px;font-size:1rem">RETURN SUMMARY</div>
+  <div id="sumcontent" style="padding:16px 20px;font-size:.85rem;line-height:2"></div>
+</div>
+
+<div class="foot">Form 1040 Student Edition &mdash; Created by Daniels Legacy Group | AI Creators Academy | Pflugerville ISD Financial Literacy<br>For educational purposes only. Not a substitute for professional tax advice.</div>
+
+</div><!-- /wrap -->
+<script>
+var cF='single';
+var fTips={single:'Most students file as Single. Standard deduction: <strong>$14,600</strong>.',mfj:'Married Filing Jointly gets the biggest standard deduction: <strong>$29,200</strong>.',mfs:'Married Filing Separately usually results in a higher tax bill. Use carefully.',hoh:'Head of Household is for single parents who paid more than half of home costs. Deduction: <strong>$21,900</strong>.',qss:'Qualifying Surviving Spouse applies for 2 years after a spouse\'s death if you have a dependent child.'};
+var fDed={single:14600,mfj:29200,mfs:14600,hoh:21900,qss:29200};
+function setF(el,v){document.querySelectorAll('.rb').forEach(function(b){b.classList.remove('sel')});el.classList.add('sel');cF=v;document.getElementById('ftip').innerHTML='<div class="tip tps"><span class="ti">&#8505;&#65039;</span><span>'+fTips[v]+'</span></div>';document.getElementById('stdded').value=fDed[v];calc();}
+function fmt(n){if(isNaN(n))return'$0.00';return'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function v(id){var x=parseFloat(document.getElementById(id).value);return isNaN(x)?0:x;}
+function calc(){
+  var w=v('wages'),hw=v('hwages'),t=v('tips'),i=v('interest'),d=v('divs'),o=v('other'),tot=w+hw+t+i+d+o;
+  var adj=v('adj'),agi=tot-adj,sd=v('stdded'),qbi=v('qbi'),ti=Math.max(0,agi-sd-qbi);
+  var tx=v('tottax'),wh=v('withheld'),eic=v('eic'),ctc=v('ctc'),tp=wh+eic+ctc;
+  document.getElementById('totinc').value=fmt(tot);
+  document.getElementById('agi').value=fmt(agi);
+  document.getElementById('taxinc').value=fmt(ti);
+  document.getElementById('totpay').value=fmt(tp);
+  var diff=tp-tx,rc=document.getElementById('result');
+  if(tx===0&&wh===0){rc.innerHTML='<div class="tip tps"><span class="ti">&#11014;&#65039;</span><span>Enter your <strong>Total Tax (Line 16)</strong> and your <strong>Federal Tax Withheld</strong> from W-2 Box 2 to see your result!</span></div>';}
+  else if(diff>0){rc.innerHTML='<div class="rcard rref"><div class="rlbl" style="color:#0a7a70">YOU\'RE GETTING A REFUND!</div><div class="ramt" style="color:#0a7a70">'+fmt(diff)+'</div><div class="rdsc">Line 35a &mdash; The IRS owes YOU this much. Expect a check or direct deposit! More was withheld from your paychecks than you actually owed.</div></div>';}
+  else if(diff<0){rc.innerHTML='<div class="rcard rowe"><div class="rlbl" style="color:#9a2a2a">YOU OWE THE IRS</div><div class="ramt" style="color:#9a2a2a">'+fmt(-diff)+'</div><div class="rdsc">Line 37 &mdash; You owe this amount by April 15! Not enough was withheld. Next year, ask your employer to withhold more by updating your W-4.</div></div>';}
+  else{rc.innerHTML='<div class="rcard rbal"><div class="rlbl" style="color:#7a4e00">PERFECTLY BALANCED!</div><div class="ramt" style="color:#7a4e00">$0.00</div><div class="rdsc">You neither owe nor get a refund. Tax pros call this the sweet spot &mdash; your withholding was exactly right!</div></div>';}
+  upd();
+}
+function upd(){var fs=['fn','ln','ssn','wages','withheld','tottax','sig'],f=fs.filter(function(x){return document.getElementById(x).value.trim()!==''}).length;if(cF)f++;var p=Math.round(f/(fs.length+1)*100);document.getElementById('pb').style.width=p+'%';document.getElementById('plbl').textContent='Progress: '+p+'% complete';}
+var sc={teen:{fn:'Alex',ln:'Johnson',ssn:'123-45-6789',dob:'05/14/2006',addr:'100 Main Street, Austin, TX 78701',wages:8200,interest:12,withheld:450,tottax:0,adj:0,eic:0,ctc:0,occ:'Cashier'},college:{fn:'Maya',ln:'Thompson',ssn:'234-56-7890',dob:'09/22/2003',addr:'200 College Ave, Houston, TX 77001',wages:18500,interest:28,other:2200,withheld:1800,tottax:620,adj:500,eic:0,ctc:0,occ:'Server / Student'},grad:{fn:'DeShawn',ln:'Harris',ssn:'345-67-8901',dob:'06/01/2001',addr:'301 Oak Lane, Dallas, TX 75201',wages:48000,interest:85,withheld:5200,tottax:4832,adj:2500,eic:0,ctc:0,occ:'Software Analyst'},parent:{fn:'Keisha',ln:'Williams',ssn:'456-78-9012',dob:'03/18/1998',addr:'412 Elm Street, San Antonio, TX 78201',wages:26500,interest:15,withheld:2100,tottax:1240,adj:0,eic:3500,ctc:2000,occ:'Medical Receptionist'}};
+function loadSc(){var k=document.getElementById('sc').value;if(!k)return;var s=sc[k];Object.keys(s).forEach(function(id){var el=document.getElementById(id);if(el)el.value=s[id];});document.querySelectorAll('.rb').forEach(function(b){b.classList.remove('sel')});document.querySelector('.rb').classList.add('sel');cF='single';document.getElementById('stdded').value=14600;document.getElementById('ftip').innerHTML='<div class="tip tps"><span class="ti">&#8505;&#65039;</span><span>'+fTips['single']+'</span></div>';calc();}
+function showSum(){var nm=(document.getElementById('fn').value+' '+document.getElementById('ln').value).trim()||'Student',g=document.getElementById('totinc').value||'$0.00',a=document.getElementById('agi').value||'$0.00',ti=document.getElementById('taxinc').value||'$0.00',tx=fmt(v('tottax')),tp=document.getElementById('totpay').value||'$0.00',diff=v('withheld')+v('eic')+v('ctc')-v('tottax'),out=diff>0?'REFUND of '+fmt(diff):diff<0?'AMOUNT OWED: '+fmt(-diff):'BALANCED &mdash; $0';document.getElementById('sumcontent').innerHTML='<table style="width:100%;border-collapse:collapse"><tr><td style="color:#8090aa;padding:2px 0">Taxpayer:</td><td style="font-weight:700">'+nm+'</td></tr><tr><td style="color:#8090aa">Filing Status:</td><td>'+cF.toUpperCase()+'</td></tr><tr><td style="color:#8090aa">Gross Income:</td><td style="color:#136e68;font-weight:600">'+g+'</td></tr><tr><td style="color:#8090aa">AGI:</td><td>'+a+'</td></tr><tr><td style="color:#8090aa">Taxable Income:</td><td style="color:#7a4e00;font-weight:600">'+ti+'</td></tr><tr><td style="color:#8090aa">Total Tax Owed:</td><td style="color:#9a2a2a;font-weight:600">'+tx+'</td></tr><tr><td style="color:#8090aa">Total Payments:</td><td>'+tp+'</td></tr><tr style="border-top:2px solid #1a2744"><td style="padding-top:8px;font-weight:700;font-size:1.05em">RESULT:</td><td style="padding-top:8px;font-weight:700;font-size:1.1em">'+out+'</td></tr></table>';document.getElementById('sumcard').style.display='block';document.getElementById('sumcard').scrollIntoView({behavior:'smooth'});}
+function reset(){['fn','ln','ssn','dob','addr','wages','hwages','tips','interest','divs','other','adj','qbi','tottax','withheld','eic','ctc','sig','sdate','occ'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('stdded').value=14600;['totinc','agi','taxinc','totpay'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('sc').value='';document.querySelectorAll('.rb').forEach(function(b){b.classList.remove('sel')});document.getElementById('ftip').innerHTML='';document.getElementById('result').innerHTML='<div class="tip tps"><span class="ti">&#11014;&#65039;</span><span>Fill in your income and payments above to see your result here!</span></div>';document.getElementById('sumcard').style.display='none';document.getElementById('pb').style.width='0%';document.getElementById('plbl').textContent='Complete fields to track progress';cF='single';}
+</script>
+</body>
+</html>
